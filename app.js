@@ -54,7 +54,7 @@ var COUPONS=[
  {n:2,code:'POTO-02',title:'Día libre a tu manera',desc:'Un día entero donde tú decides todos los planes sin discusión ni apuros.'},
  {n:3,code:'POTO-03',title:'Noche VIP de masaje, pelis y tus antojos',desc:'Masaje relajante, tus snacks favoritos y la película o serie que tú elijas.'}
 ];
-var WA='51999073163';
+var WA='51989426696';
 var KEY='mariel-cumple-cupones-v1';
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){return document.getElementById(id)}
