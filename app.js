@@ -1,7 +1,13 @@
 (function(){
 'use strict';
 var A='assets/';
-var MEMORIES=[
+/* ============================================================
+   RECUERDOS — para agregar más, añade una línea al final de
+   la tanda que corresponda (o crea una nueva tanda abajo).
+   Campos: t ('photo'|'video'), src, poster (solo video), date, cap.
+   Los archivos van en /assets/. Los videos necesitan su poster.
+   ============================================================ */
+var TANDA_1=[
  {t:'photo',src:A+'foto-01.jpg',date:'Mayo 2026',cap:'Luces rojas y nosotros dos'},
  {t:'photo',src:A+'foto-02.jpg',date:'Mayo 2026',cap:'Tú y tus muecas, siempre ganando'},
  {t:'photo',src:A+'foto-03.jpg',date:'Junio 2026',cap:'Una noche, una copa y buena compañía'},
@@ -16,6 +22,10 @@ var MEMORIES=[
  {t:'video',src:A+'video-12.mp4',poster:A+'video-12-poster.jpg',date:'Noviembre 2026',cap:'Un día que vale la pena recordar'},
  {t:'video',src:A+'video-13.mp4',poster:A+'video-13-poster.jpg',date:'Noviembre 2024',cap:'Y yo siempre estoy'}
 ];
+/* Tanda 2 (fotos antiguas de cuando eran chiquitos): agregar aquí */
+var TANDA_2=[
+];
+var MEMORIES=TANDA_1.concat(TANDA_2);
 var COUPONS=[
  {n:1,code:'POTO-01',title:'Cena especial donde tú elijas',desc:'Tú escoges el restaurante, el día y el postre. Yo me encargo de todo.'},
  {n:2,code:'POTO-02',title:'Día libre a tu manera',desc:'Un día entero donde tú decides todos los planes sin discusión ni apuros.'},
