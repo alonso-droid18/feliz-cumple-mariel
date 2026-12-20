@@ -46,9 +46,39 @@ var TANDA_2=[
  {t:'video',src:A+'video-31.mp4',poster:A+'video-31-poster.jpg',date:'Septiembre 2018',cap:'Un ratito, un gran recuerdo'},
  {t:'video',src:A+'video-32.mp4',poster:A+'video-32-poster.jpg',date:'Octubre 2018',cap:'Cerrando 2018 juntos'}
 ];
+/* Tanda 3 (graciosas: dormidas, disfraces, memes y videollamadas) */
+var TANDA_3=[
+ {t:'photo',src:A+'foto-33.jpg',date:'Julio 2018',cap:'Dormiditos, y yo de testigo',funny:true},
+ {t:'photo',src:A+'foto-34.jpg',date:'Julio 2018',cap:'Sueño profundo: prohibido despertar',funny:true},
+ {t:'photo',src:A+'foto-35.jpg',date:'Julio 2018',cap:'Ni un terremoto la despierta',funny:true},
+ {t:'photo',src:A+'foto-36.jpg',date:'Agosto 2018',cap:'Videollamada en pausa: ¡se congeló Mariel!',funny:true},
+ {t:'photo',src:A+'foto-37.jpg',date:'Octubre 2018',cap:'Probándose vestidos como toda una modelo',funny:true},
+ {t:'photo',src:A+'foto-38.jpg',date:'Enero 2021',cap:'Dormida, y aun así se ve linda',funny:true},
+ {t:'photo',src:A+'foto-39.jpg',date:'Abril 2021',cap:'Selfie en blanco y negro, modo artista',funny:true},
+ {t:'photo',src:A+'foto-40.jpg',date:'Abril 2021',cap:'Otra pose de modelo, versión B/N',funny:true},
+ {t:'photo',src:A+'foto-41.jpg',date:'Agosto 2022',cap:'Muecas con mascarilla, tiempos de pandemia',funny:true},
+ {t:'photo',src:A+'foto-42.jpg',date:'Julio 2017',cap:'Baile, disfraz y toda la actitud',funny:true},
+ {t:'photo',src:A+'foto-43.jpg',date:'Octubre 2024',cap:'Halloween: faraón y Cleopatra llegaron a la fiesta',funny:true},
+ {t:'photo',src:A+'foto-44.jpg',date:'Octubre 2024',cap:'Cleopatra manda, el faraón obedece',funny:true},
+ {t:'photo',src:A+'foto-45.jpg',date:'Octubre 2024',cap:'El faraón sacó la lengua',funny:true},
+ {t:'photo',src:A+'foto-46.jpg',date:'Octubre 2024',cap:'Una más para la dinastía',funny:true},
+ {t:'photo',src:A+'foto-47.jpg',date:'Marzo 2021',cap:'Videollamada con cariño en la pantalla',funny:true},
+ {t:'photo',src:A+'foto-48.jpg',date:'Octubre 2023',cap:'Momentos en los que dije «Mariel, WTF»',funny:true},
+ {t:'photo',src:A+'foto-49.jpg',date:'Diciembre 2018',cap:'Quédate con alguien que te mire así',funny:true},
+ {t:'photo',src:A+'foto-50.jpg',date:'Marzo 2020',cap:'Risa sin filtro, la mejor',funny:true},
+ {t:'photo',src:A+'foto-51.jpg',date:'Abril 2018',cap:'Doble selfie, versión historia',funny:true},
+ {t:'photo',src:A+'foto-52.jpg',date:'Mayo 2018',cap:'«Linda mi muñeca»: estrella de la historia',funny:true},
+ {t:'photo',src:A+'foto-53.jpg',date:'Agosto 2018',cap:'Otra videollamada pausada, cara incluida',funny:true},
+ {t:'photo',src:A+'foto-54.jpg',date:'Septiembre 2018',cap:'Cuando la pantalla nos juntaba',funny:true},
+ {t:'photo',src:A+'foto-55.jpg',date:'Abril 2020',cap:'Collage de cuarentena y buen humor',funny:true},
+ {t:'photo',src:A+'foto-56.jpg',date:'Junio 2020',cap:'Risa en videollamada, contagiosa',funny:true},
+ {t:'photo',src:A+'foto-57.jpg',date:'Junio 2020',cap:'Videollamada de madrugada, sin sueño',funny:true},
+ {t:'photo',src:A+'foto-58.jpg',date:'Septiembre 2021',cap:'Lengua afuera, como siempre',funny:true},
+ {t:'photo',src:A+'foto-59.jpg',date:'Agosto 2018',cap:'«Francisco y Mariel», así dice el recuerdo',funny:true}
+];
 var MONTHS={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,septiembre:9,octubre:10,noviembre:11,diciembre:12};
 function parse(m,i){var p=m.date.toLowerCase().split(' ');m.year=+p[1]||0;m.k=m.year*100+(MONTHS[p[0]]||0);m.o=i;return m}
-var ALL=TANDA_1.concat(TANDA_2).map(parse).sort(function(a,b){return a.k-b.k||a.o-b.o});
+var ALL=TANDA_1.concat(TANDA_2,TANDA_3).map(parse).sort(function(a,b){return a.k-b.k||a.o-b.o});
 var COUPONS=[
  {n:1,code:'POTO-01',title:'Cena finolis',desc:'Una cena especial y bien rica donde tú elijas, para engreírnos sin apuros.',wa:'¡Acabo de canjear mi poto cupón #1: Cena finolis! Código: POTO-01'},
  {n:2,code:'POTO-02',title:'Un día fuera de la sociedad',desc:'Desconectados del mundo entero: un día solo para nosotros dos, sin pendientes ni distracciones.',wa:'¡Acabo de canjear mi poto cupón #2: Un día fuera de la sociedad! Código: POTO-02'},
@@ -146,7 +176,7 @@ function tick(){
 var deck=$('deck'),list=[],cards=[],idx=0,busy=false,filter='all';
 var capBox=document.querySelector('.cap-box'),capDate=$('capDate'),capText=$('capText'),counter=$('counter'),barFill=$('barFill'),autoBtn=$('auto');
 var autoOn=!RM,autoT=0,deckVisible=false,lastTouch=0;
-function eraOf(m){return m.year&&m.year<=2018?'kids':'now'}
+function eraOf(m){return m.year&&m.year<=2018?'kids':(m.year>=2024?'now':'mid')}
 function tilt(i){var u=(((i+1)*2654435761)>>>0)/4294967296;return (u*2-1)*7}
 function pose(depth,i){var d=Math.min(depth,3);return {y:-d*18,s:1-d*.055,r:depth===0?0:tilt(i),sh:d*.14,o:depth>3?0:1}}
 function put(el,p,x){el.style.transform='translate3d('+(x||0)+'px,'+p.y+'px,0) rotate('+p.r+'deg) scale('+p.s+')'}
@@ -303,9 +333,9 @@ if(RM){autoBtn.setAttribute('aria-pressed','false');autoBtn.setAttribute('aria-l
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){deckVisible=es[0].isIntersecting;if(deckVisible)arm();else{disarm();pauseAll()}},{threshold:.35}).observe(deck)}
 document.addEventListener('visibilitychange',function(){if(document.hidden){disarm();pauseAll()}else arm()});
 /* filtros / línea de tiempo */
-var FILTERS=[['all','Todos'],['kids','Chiquitos 2013–2018'],['now','Ahora 2024–2026'],['video','Videos']];
+var FILTERS=[['all','Todos'],['funny','Graciosas'],['kids','Chiquitos 2013–2018'],['now','Ahora 2024–2026'],['video','Videos']];
 function count(f){return ALL.filter(function(m){return match(m,f)}).length}
-function match(m,f){return f==='all'||(f==='video'?m.t==='video':eraOf(m)===f)}
+function match(m,f){return f==='all'||(f==='video'?m.t==='video':f==='funny'?!!m.funny:eraOf(m)===f)}
 var fbox=document.querySelector('.filters');
 fbox.innerHTML=FILTERS.map(function(f,i){return '<button class="chip'+(i?'':' active')+'" data-filter="'+f[0]+'" role="tab" aria-selected="'+(i?'false':'true')+'">'+f[1]+' <small>'+count(f[0])+'</small></button>'}).join('');
 fbox.addEventListener('click',function(e){
