@@ -50,12 +50,12 @@ var MONTHS={enero:1,febrero:2,marzo:3,abril:4,mayo:5,junio:6,julio:7,agosto:8,se
 function parse(m,i){var p=m.date.toLowerCase().split(' ');m.year=+p[1]||0;m.k=m.year*100+(MONTHS[p[0]]||0);m.o=i;return m}
 var ALL=TANDA_1.concat(TANDA_2).map(parse).sort(function(a,b){return a.k-b.k||a.o-b.o});
 var COUPONS=[
- {n:1,code:'POTO-01',title:'Cena especial donde tú elijas',desc:'Tú escoges el restaurante, el día y el postre. Yo me encargo de todo.'},
- {n:2,code:'POTO-02',title:'Día libre a tu manera',desc:'Un día entero donde tú decides todos los planes sin discusión ni apuros.'},
- {n:3,code:'POTO-03',title:'Noche VIP de masaje, pelis y tus antojos',desc:'Masaje relajante, tus snacks favoritos y la película o serie que tú elijas.'}
+ {n:1,code:'POTO-01',title:'Cena finolis',desc:'Una cena especial y bien rica donde tú elijas, para engreírnos sin apuros.',wa:'¡Acabo de canjear mi poto cupón #1: Cena finolis! Código: POTO-01'},
+ {n:2,code:'POTO-02',title:'Un día fuera de la sociedad',desc:'Desconectados del mundo entero: un día solo para nosotros dos, sin pendientes ni distracciones.',wa:'¡Acabo de canjear mi poto cupón #2: Un día fuera de la sociedad! Código: POTO-02'},
+ {n:3,code:'POTO-03',title:'Un momento escape: tú solo di sí',desc:'Un mensaje comodín para sacarte de cualquier situación al instante. Tú solo escríbeme y yo te rescato.',wa:'¡SOS! Canjeo mi poto cupón #3 (Un momento escape: tú solo di sí): sácame de aquí ahora mismo. Código: POTO-03'}
 ];
 var WA='51989426696';
-var KEY='mariel-cumple-cupones-v1';
+var KEY='mariel-cumple-cupones-v2';
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -432,12 +432,12 @@ function renderCoupons(){
   box.innerHTML='';
   COUPONS.forEach(function(c){
     var s=cst(c.code),el=document.createElement('article');el.className='coupon v'+c.n;el.id='c'+c.n;
-    var msg='¡Acabo de canjear mi cupón sorpresa #'+c.n+': '+c.title+'! Código: '+c.code;
-    el.innerHTML='<div class="c-head"><span class="tno"><svg class="di" width="18" height="18" aria-hidden="true"><use href="#daisy"/></svg> Cupón sorpresa #'+c.n+'</span><span class="code">'+c.code+'</span></div>'+
+    var msg=c.wa||('¡Acabo de canjear mi poto cupón #'+c.n+': '+c.title+'! Código: '+c.code);
+    el.innerHTML='<div class="c-head"><span class="tno"><svg class="di" width="18" height="18" aria-hidden="true"><use href="#daisy"/></svg> Poto cupón #'+c.n+'</span><span class="code">'+c.code+'</span></div>'+
       '<div class="zone"><div class="content"><h3>'+esc(c.title)+'</h3><p class="desc">'+esc(c.desc)+'</p></div><div class="foil"><canvas aria-label="Capa brillante para raspar"></canvas><div class="sweep"></div></div></div>'+
       '<div class="c-foot"><span class="stamp">Canjeado</span><p class="tip">Raspa con el dedo para descubrir tu regalo</p><button class="skip" type="button">Revelar sin raspar</button>'+
       '<button class="btn btn-gold redeem" type="button">Canjear cupón</button>'+
-      '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Avisar a Francisco por WhatsApp</a><span class="meta"></span></div>';
+      '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Avisar a Alonso por WhatsApp</a><span class="meta"></span></div>';
     box.appendChild(el);
     if(s&&s.d){markRedeemed(el,s)}else if(s&&s.r){el.classList.add('revealed')}
     else setupFoil(el,c);
