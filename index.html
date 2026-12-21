@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Reenie+Beanie&family=Zeyada&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -58,12 +58,12 @@
 <section id="carta" class="section letter-sec">
   <div class="voice rv" id="voice">
     <i class="tape vt"></i>
-    <audio id="voiceAudio" preload="metadata"><source src="assets/audio-carta.m4a" type="audio/mp4"><source src="assets/audio-carta.mp3" type="audio/mpeg"></audio>
+    <audio id="voiceAudio" preload="none"><source src="assets/audio-carta.m4a" type="audio/mp4"><source src="assets/audio-carta.mp3" type="audio/mpeg"></audio>
     <button class="vbtn" id="voiceBtn" type="button" aria-label="Reproducir mensaje de audio"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
     <div class="vbody">
       <p class="vlabel">Dale play antes de leer</p>
       <div class="vtrack" id="voiceTrack" role="slider" tabindex="0" aria-label="Progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="vfill" id="voiceFill"></span><span class="vknob" id="voiceKnob"></span></div>
-      <p class="vtime"><span id="voiceCur">0:00</span> / <span id="voiceDur">0:00</span></p>
+      <p class="vtime"><span id="voiceCur">0:00</span> / <span id="voiceDur">6:00</span></p>
     </div>
   </div>
   <article class="letter rv">
@@ -139,6 +139,6 @@
   <p class="lb-tip">Pellizca o toca dos veces para acercar</p>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
