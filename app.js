@@ -511,4 +511,27 @@ $('reset').addEventListener('click',function(){
 });
 renderCoupons();
 var rt=0,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){document.querySelectorAll('.coupon:not(.revealed)').forEach(function(el){var cv=el.querySelector('canvas'),n=+el.id.slice(1);drawFoil(cv,n)})},250)});
+/* ---------- Audio de la carta ---------- */
+(function(){
+  var a=$('voiceAudio'),box=$('voice'),btn=$('voiceBtn'),tr=$('voiceTrack'),fill=$('voiceFill'),knob=$('voiceKnob'),cur=$('voiceCur'),dur=$('voiceDur');
+  if(!a||!btn)return;
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+  function paint(){var d=a.duration||0,p=d?a.currentTime/d:0;fill.style.width=(p*100)+'%';knob.style.left=(p*100)+'%';cur.textContent=fmt(a.currentTime);tr.setAttribute('aria-valuenow',Math.round(p*100))}
+  function meta(){if(isFinite(a.duration))dur.textContent=fmt(a.duration);paint()}
+  a.addEventListener('loadedmetadata',meta);a.addEventListener('durationchange',meta);a.addEventListener('timeupdate',paint);
+  function state(on){box.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Pausar mensaje de audio':'Reproducir mensaje de audio')}
+  a.addEventListener('play',function(){state(true);pauseAll()});
+  a.addEventListener('pause',function(){state(false)});
+  a.addEventListener('ended',function(){state(false);a.currentTime=0;paint()});
+  btn.addEventListener('click',function(){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause()});
+  function seek(x){var r=tr.getBoundingClientRect(),p=Math.min(1,Math.max(0,(x-r.left)/r.width));if(a.duration)a.currentTime=p*a.duration;paint()}
+  var drag=false;
+  tr.addEventListener('pointerdown',function(e){drag=true;try{tr.setPointerCapture(e.pointerId)}catch(_){}seek(e.clientX);e.preventDefault()});
+  tr.addEventListener('pointermove',function(e){if(drag)seek(e.clientX)});
+  function up(){drag=false}tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
+  tr.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='ArrowUp'){a.currentTime=Math.min(a.duration||0,a.currentTime+5);e.preventDefault()}else if(k==='ArrowLeft'||k==='ArrowDown'){a.currentTime=Math.max(0,a.currentTime-5);e.preventDefault()}});
+  /* nunca se cruzan sonidos: si suena un video, se pausa el audio */
+  document.addEventListener('play',function(e){if(e.target!==a&&e.target.tagName==='VIDEO'&&!a.paused)a.pause()},true);
+  meta();
+})();
 })();

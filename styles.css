@@ -221,3 +221,22 @@ button{font:inherit;color:inherit;cursor:pointer}
  .js .rv,.js .hero .w{opacity:1;transform:none}
  .c25 path{stroke-dashoffset:0}
 }
+
+/* Audio de la carta: tarjetita de papel */
+.voice{position:relative;display:flex;align-items:center;gap:16px;max-width:520px;margin:0 auto 46px;padding:22px 22px 18px 20px;background:linear-gradient(176deg,#FFF6D2,#FFF1B8);transform:rotate(-.6deg);box-shadow:0 10px 18px -8px rgba(43,33,40,.28),0 1px 2px rgba(43,33,40,.2);border-radius:2px 3px 2px 4px;clip-path:polygon(0 1%,3% 0,12% 1.5%,25% 0,40% 1%,58% 0,74% 1.5%,90% 0,100% 1%,99.5% 40%,100% 70%,99% 99%,86% 100%,70% 98.8%,50% 100%,30% 99%,14% 100%,0 98.5%,.5% 60%)}
+.voice::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.voice .tape.vt{left:50%;top:-12px;margin-left:-44px;transform:rotate(-4deg);z-index:3;background:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px),rgba(245,194,211,.88)}
+.vbtn{flex:none;position:relative;width:62px;height:62px;border-radius:50%;border:2px solid var(--ink);background:#F5C2D3;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.vbtn:hover{background:#F2B2C7}.vbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.vbtn:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+.vbtn svg{width:26px;height:26px;fill:currentColor}.vbtn .ic-pause{display:none}.vbtn .ic-play{margin-left:3px}
+.voice.on .vbtn .ic-play{display:none}.voice.on .vbtn .ic-pause{display:block}
+.vbody{flex:1;min-width:0}
+.vlabel{margin:0;font-family:var(--hand);font-size:30px;line-height:1;color:var(--pen);transform:rotate(-1deg);transform-origin:0 50%}
+.vtrack{position:relative;height:26px;margin:6px 10px 0 8px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.vtrack::before{content:"";position:absolute;left:0;right:0;top:11px;height:0;border-top:2px dashed rgba(43,33,40,.45)}
+.vfill{position:absolute;left:0;top:9px;height:5px;width:0;background:#E88AA8;border-radius:4px;box-shadow:0 0 0 1px rgba(43,33,40,.5)}
+.vknob{position:absolute;top:4px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#FFFDF8;border:2px solid var(--ink)}
+.vtrack:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.vtime{margin:0;font:600 13px/1 var(--sans);color:rgba(43,33,40,.7);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.voice{gap:12px;padding:20px 16px 16px 14px;margin-bottom:40px}.vbtn{width:56px;height:56px}.vlabel{font-size:27px}}
